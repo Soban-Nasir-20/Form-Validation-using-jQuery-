@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="text/javascript" src="jquery-3.7.1.js"></script>
+    <title>form</title>
+    <style>
+        body{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        #wrapper{
+            width: 500px;
+            margin: 0 auto;
+        }
+
+        label{
+            font-size: 25px;
+            font-weight: bold;
+            float: left;
+            width: 130px;
+
+        }
+
+        input{
+            padding: 13px 5px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #AAA;
+
+        }
+
+        #submit{
+            width: 100px;
+        }
+        #submit:hover{
+            cursor: pointer;
+            background-color: lightgray;
+        }
+        #errormsg{
+            color: red;
+            font-size: 20px;
+        }
+        #successmsg{
+            color: green;
+            font-size: 27px;
+            display: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <div id="errormsg"></div>
+        <div id="successmsg">You submitted the form! Wair for our response.</div>
+        <p><label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter your email"></p>
+
+        <p><label for="phone">Phome</label>
+        <input type="text" id="phone" placeholder="Enter your phone number"></p>
+
+        <p><label for="password">Password</label>
+        <input type="password" id="password"></p>
+
+        <p><label for="confirmpassword">Confirm Password</label>
+        <input type="password" id="confirmpassword"></p>
+
+        <p><input type="submit" value="submit" id="submit"></p>
+
+    </div>
+
+    <script type="text/javascript">
+       function isEmail(email){
+            // alert("working")
+            var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-]+\.)+([a-zA-Z0-9]{2,4})+)?$/;
+            return regex.test(email);
+
+        };
+         $("#submit").click(function(){
+            // alert(isEmail($("#email").val()));
+            var errorMsg = "";
+            var missingFlelds = "";
+            if($("#email").val() == ""){
+                missingFlelds += "<br> Email";
+            }
+
+
+            if((isEmail($("#email").val()))==false){
+                errorMsg +="<p>Email is not valid</p>";
+               
+            }
+            if($("#phone").val() == ""){
+                missingFlelds += "<br> Phone";
+            }
+            if($("#password").val() == ""){
+                missingFlelds += "<br> Password";
+            }
+            if($("#confirmpassword").val() == ""){
+                missingFlelds += "<br> Confirm Password";
+            }
+            if(missingFlelds != ""){
+                errorMsg += "Missing fields: " + missingFlelds;
+            }
+         
+
+         if(($.isNumeric($("#phone").val()))==false){
+            errorMsg +="<p>Phone number is not valid</p>";
+         }
+        //  alert(errorMsg);
+
+         if($("#password").val() != $("confirmpassword").val()){
+            errorMsg += "<p>Password are not same!</p>"
+         }
+            if(errorMsg != ""){
+                $("#errormsg").html(errorMsg);
+                $("#errormsg").css("color", "red");
+                $("#successmsg").html("");
+         } else{
+                $("successmsg").show();
+                $("#errormsg").hide();
+            }
+         });
+
+
+    </script>
+</body>
+</html>
